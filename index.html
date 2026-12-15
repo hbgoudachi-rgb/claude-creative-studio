@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Claude Creative Studio</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#101114;color:#f5f5f5;font-family:Arial,sans-serif}
+header{padding:22px 7%;border-bottom:1px solid #333;display:flex;justify-content:space-between;align-items:center}
+.logo{font-size:22px;font-weight:bold;color:#e5b85c}
+.status{color:#85d6a0;font-size:12px}
+main{max-width:1000px;margin:55px auto;padding:20px}
+h1{font-size:38px;margin-bottom:10px}
+.gold{color:#e5b85c}
+.subtitle{color:#aaa;line-height:1.7}
+.panel{background:#191a20;border:1px solid #333;border-radius:14px;padding:25px;margin-top:30px}
+label{display:block;margin:18px 0 9px}
+select,textarea{width:100%;padding:14px;background:#101114;color:white;border:1px solid #444;border-radius:8px;font-size:15px}
+textarea{min-height:130px;resize:vertical}
+button{background:#e5b85c;color:#171717;border:0;padding:14px 22px;border-radius:8px;font-weight:bold;margin-top:18px;width:100%;font-size:15px}
+#result{color:#9dd9ad;margin-top:15px}
+.features{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:15px;margin-top:30px}
+.feature{background:#191a20;padding:20px;border:1px solid #333;border-radius:12px}
+.feature p{color:#aaa;line-height:1.5;font-size:14px}
+footer{text-align:center;color:#777;padding:35px}
+</style>
+</head>
+<body>
+<header>
+<div class="logo">✦ CLAUDE CREATIVE STUDIO</div>
+<div class="status">● Development Mode</div>
+</header>
+<main>
+<h1>Build Your Ideas Into <span class="gold">Reality.</span></h1>
+<p class="subtitle">Your creative workspace for building, editing and testing modern websites.</p>
+<section class="panel">
+<h2>Start a New Project</h2>
+<label for="type">Project Type</label>
+<select id="type">
+<option>Business Website</option>
+<option>Landing Page</option>
+<option>Portfolio</option>
+<option>Online Store</option>
+<option>Blog</option>
+<option>Web Application</option>
+</select>
+<label for="description">Describe Your Project</label>
+<textarea id="description" placeholder="Describe the website you want to create..."></textarea>
+<button onclick="createProject()">Create Project</button>
+<p id="result"></p>
+</section>
+<div class="features">
+<div class="feature"><h3>Website Builder</h3><p>Organize your website projects in one workspace.</p></div>
+<div class="feature"><h3>Smart Editor</h3><p>Prepare and manage your website code.</p></div>
+<div class="feature"><h3>Live Preview</h3><p>Preview your website as you develop it.</p></div>
+<div class="feature"><h3>Code Testing</h3><p>Check your project during development.</p></div>
+</div>
+</main>
+<footer>Claude Creative Studio · Built for creators</footer>
+<script>
+function createProject(){
+const description=document.getElementById('description').value.trim();
+const type=document.getElementById('type').value;
+if(!description){
+document.getElementById('result').textContent='Please describe your project first.';
+return;
+}
+document.getElementById('result').textContent='Project request saved in this session: '+type;
+}
+</script>
+</body>
+</html>
